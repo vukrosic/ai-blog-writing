@@ -1,6 +1,6 @@
 ---
 name: social-media-writer
-description: Writes plain text social media posts explaining whatever user tells you to explain. User may just say "social media" or "sm".
+description: Writes plain text social media posts explaining whatever user tells you to explain. User may just say "social media" or "sm" or "post.
 ---
 
 # Social Media Writer Skill

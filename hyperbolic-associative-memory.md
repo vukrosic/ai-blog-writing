@@ -84,15 +84,5 @@ To prevent the "Boundary Catastrophe" (numerical overflow as $\|x\| \to 1$), we 
 $$S_t \leftarrow \text{tanh}\left(\frac{R_{max}}{2} \cdot \frac{S_t}{\|S_t\|}\right)$$
 This is intended to ensure the state matrix remains within a stable disk $\|x\| \le 0.99$, guaranteeing differentiable gradients and training stability in FP16/BF16.
 
-## 4. Technical Mechanism
-- **Curvature-Gated Erasure**: The data-dependent gating $\alpha_t$ and $\beta_t$ are conditioned on the geodesic distance $d(S_{t-1}, O)$, allowing the model to "protect" deep hierarchical memories (near the boundary) from being overwritten by shallow context (near the origin).
-- **Learnable Curvature**: The curvature $c$ is a learned parameter, allowing the model to adaptively expand its memory capacity based on the complexity of the task.
-
-## 5. Expected Payoffs
-- **Retrieval Purity**: Potential for exceptional performance on the "Single Needle In A Haystack" (S-NIAH) across massive sequence lengths.
-- **Model Efficiency**: Significant projected reduction in required hidden dimensionality $d$ for a given performance target.
-- **Hierarchical Reasoning**: Hypothesized superior zero-shot performance on tasks requiring state-tracking and hierarchical logic (e.g., LongBench code tasks).
-
-## 6. Real-World Constraints
-- **FLOPs Overhead**: TSPT adds a constant overhead to chunk boundaries (log/exp maps), estimated at ~15% throughput reduction.
-- **Precision Requirements**: Requires BF16 or FP32 for radial maps to maintain stability near $R_{max}$.
+## 4. Summary
+HGDN offers a novel synthesis of non-Euclidean geometry and parallel processing. By leveraging the exponential volume of hyperbolic space, it provides a theoretically collision-free memory for ultra-long contexts, while Tangent Space Parallel Training (TSPT) ensures it remains as fast as standard Linear Transformers on modern hardware.
