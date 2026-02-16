@@ -1,0 +1,7 @@
+Magnitude Attention: Don't Let Groups of Similar Keys Steal Your Probability Mass
+
+Imagine you have a single critical attention key with a relevance score of 20, and a cluster of 50 similar keys with scores of just 1 each.
+
+You'd think the critical key would dominate, right? After all, it's 20× more relevant than any individual cluster member.
+
+Well, no, the redundant group steals 71% of the attention just by being numerous.
